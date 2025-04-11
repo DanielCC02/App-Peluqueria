@@ -345,6 +345,59 @@ function mostrarResumen() {
 
 async function reservarCita() {
 
+    const { nombre, fecha, hora, servicios, id } = cita;
+ 
+    const idServicios = servicios.map(servicio => servicio.id);
+ 
+    const datos = new FormData();
+    datos.append('fecha', fecha);
+    datos.append('hora', hora);
+    datos.append('usuarioId', id);
+    datos.append('servicios', idServicios);
+ 
+    try {
+        const url = `${location.origin}/api/citas`
+        const respuesta = await fetch(url, {
+            method: 'POST',
+            body: datos
+        });
+ 
+        const resultado = await respuesta.json();
+        
+        // Si hay error (por conflicto de horario)
+        if (resultado.error) {
+            Swal.fire({
+                icon: "error",
+                title: "Horario no disponible",
+                text: resultado.error,
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+ 
+        // Si todo está bien
+        if (resultado.resultado) {
+            Swal.fire({
+                icon: "success",
+                title: "Cita Creada",
+                text: "La cita fue reservada con éxito",
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.reload();
+            });
+        }
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "Hubo un error al guardar la cita"
+        });
+    }
+ }
+ 
+/*
+async function reservarCita() {
+
    const { nombre, fecha, hora, servicios, id } = cita;
 
    const idServicios = servicios.map( servicio => servicio.id );
@@ -386,4 +439,4 @@ async function reservarCita() {
       });
    }
    // console.log(...[datos])
-}
+} */

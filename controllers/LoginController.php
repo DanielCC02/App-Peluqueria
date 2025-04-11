@@ -187,6 +187,7 @@ class LoginController {
                     $email->enviarConfirmacion();
 
                     // Crear el usuario
+                    $usuario->admin = $usuario->admin ?? 0; // Si está vacío, asigna 0 por defecto
                     $resultado = $usuario->guardar();
                     if ($resultado) {
                         header('Location: /mensaje');

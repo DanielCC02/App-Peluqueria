@@ -7,7 +7,9 @@ use MVC\Router;
 
 class ServicioController {
     public static function index(Router $router) {
-        session_start();
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
 
         isAdmin();
 
@@ -22,7 +24,9 @@ class ServicioController {
 
     // Función para crear un nuevo Servicio
     public static function crear(Router $router) {
-        session_start();
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
         isAdmin();
         $servicio = new Servicio;
         $alertas = [];
@@ -46,7 +50,9 @@ class ServicioController {
 
     // Método para actualizar los servicios
     public static function actualizar(Router $router) {
-        session_start();
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
         isAdmin();
 
         $id = $_GET['id'] ?? null; // Obtiene el ID de la URL
@@ -73,7 +79,9 @@ class ServicioController {
 
     // Método para borrar los servicios
     public static function eliminar(Router $router) {
-        session_start();
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
         isAdmin();
         
         if($_SERVER['REQUEST_METHOD'] === 'POST') {

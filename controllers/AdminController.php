@@ -7,7 +7,9 @@ use MVC\Router;
 
 class AdminController {
     public static function index( Router $router ) {
-        session_start();
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
 
         isAdmin();
 

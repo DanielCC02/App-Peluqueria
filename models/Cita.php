@@ -19,4 +19,11 @@ class Cita extends ActiveRecord {
         $this->hora = $args['hora'] ?? '';
         $this->usuarioId = $args['usuarioId'] ?? '';
     }
+
+    public static function whereFechaHora($fecha, $inicio, $fin) {
+        $query = "SELECT * FROM " . static::$tabla . " WHERE fecha = '{$fecha}' AND hora BETWEEN '{$inicio}' AND '{$fin}'";
+        $resultado = self::consultarSQL($query);
+        return $resultado;
+    }
+    
 }

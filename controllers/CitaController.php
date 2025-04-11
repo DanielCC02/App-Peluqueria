@@ -8,7 +8,10 @@ class CitaController {
     // Método estático que maneja la vista de la página de citas
     public static function index(Router $router) {
         // Iniciar la sesión para acceder a los datos de sesión
-        session_start();
+         // Iniciar la sesión solo si no está activa
+         if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
 
         isAuth();
 

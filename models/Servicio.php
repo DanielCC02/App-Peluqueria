@@ -5,16 +5,18 @@ namespace Model;
 class Servicio extends ActiveRecord {
     // Base de datos
     protected static $tabla = 'servicios';
-    protected static $columnasDB = ['id', 'nombre', 'precio'];
+    protected static $columnasDB = ['id', 'nombre', 'precio', 'vecessolicitado'];
 
     public $id;
     public $nombre;
     public $precio;
+    public $vecessolicitado;
 
     public function __construct($args = []) {
         $this->id = $args['id'] ?? null;
         $this->nombre = $args['nombre'] ?? '';
         $this->precio = $args['precio'] ?? '';
+        $this->vecessolicitado = $args['vecessolicitado'] ?? 0;
     }
 
     public function validar() {

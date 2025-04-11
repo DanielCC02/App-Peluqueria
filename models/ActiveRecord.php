@@ -77,11 +77,13 @@ class ActiveRecord {
     public function sanitizarAtributos() {
         $atributos = $this->atributos(); // Obtiene los atributos
         $sanitizado = [];
-        foreach($atributos as $key => $value ) {
-            $sanitizado[$key] = self::$db->escape_string($value); // Escapa caracteres especiales
+        foreach($atributos as $key => $value) {
+            // Verificar si el valor no es null antes de pasarlo a escape_string()
+            $sanitizado[$key] = ($value !== null) ? self::$db->escape_string($value) : '0';
         }
         return $sanitizado;
     }
+    
 
     // Sincroniza BD con Objetos en memoria
     public function sincronizar($args=[]) { 
